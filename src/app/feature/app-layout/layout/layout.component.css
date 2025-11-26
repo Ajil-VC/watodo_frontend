@@ -1,0 +1,23 @@
+.layout {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    background: #f5f6fa;
+}
+
+.main-content {
+    margin-top: 64px;
+    margin-left: 240px;
+    transition: margin-left 0.3s ease;
+}
+
+.main-content.collapsed {
+    margin-left: 70px;
+}
+
+/* Mobile overlay sidebar */
+@media (max-width: 768px) {
+    .main-content {
+        margin-left: 0 !important;
+    }
+}

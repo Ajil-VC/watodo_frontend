@@ -1,0 +1,21 @@
+<div class="layout">
+
+    <div class="main-content">
+        <main class="content">
+            <router-outlet></router-outlet>
+        </main>
+    </div>
+
+</div>
+
+
+
+
+<div class="layout">
+    <app-header></app-header>
+    <app-sidebar></app-sidebar>
+
+    <div class="main-content" [ngClass]="{ 'collapsed': isSidebarCollapsed }">
+        <router-outlet></router-outlet>
+    </div>
+</div>

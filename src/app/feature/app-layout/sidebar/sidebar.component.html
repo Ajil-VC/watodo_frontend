@@ -1,0 +1,19 @@
+<div class="sidebar" [ngClass]="{ 'collapsed': isCollapsed, 'mobile-open': isMobileOpen }">
+
+    <!-- Desktop collapse button -->
+    <button class="collapse-btn" (click)="toggleDesktop()">
+        <span *ngIf="!isCollapsed">⮜</span>
+        <span *ngIf="isCollapsed">⮞</span>
+    </button>
+
+    <ul>
+        <li><i class="fa-solid fa-house"></i><span>Main</span></li>
+
+        <li><i class="fa-solid fa-list-check"></i><span>Task Actions</span></li>
+
+        <li><i class="fa-solid fa-user"></i><span>Profile</span></li>
+
+        <li><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></li>
+    </ul>
+
+</div>

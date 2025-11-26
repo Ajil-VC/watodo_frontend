@@ -1,0 +1,95 @@
+.sidebar {
+    position: fixed;
+    top: 64px;
+    /* below header */
+    left: 0;
+    width: 240px;
+    height: calc(100vh - 64px);
+    background: var(--Vintage-Mauve);
+    color: white;
+    padding-top: 20px;
+    transition: width 0.3s ease, transform 0.3s ease;
+    overflow-y: visible;
+    z-index: 999;
+    padding-right: 8px;
+}
+
+/* Desktop collapse */
+.sidebar.collapsed {
+    width: 70px;
+}
+
+/* Hide text only in collapsed desktop */
+.sidebar.collapsed ul li span {
+    display: none;
+}
+
+/* ------------------------ */
+/* MOBILE BEHAVIOR */
+/* ------------------------ */
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 240px;
+        /* Full width always */
+        transform: translateX(-100%);
+        /* Hidden by default */
+    }
+
+    .sidebar.mobile-open {
+        transform: translateX(0);
+        /* Slide in */
+    }
+
+    /* Disable collapse button on mobile */
+    .collapse-btn {
+        display: none !important;
+    }
+
+    /* NEVER hide text in mobile mode */
+    .sidebar ul li span {
+        display: inline;
+    }
+}
+
+/* Collapse button — desktop only */
+.collapse-btn {
+    position: absolute;
+    top: 14px;
+    right: -14px;
+    /* full outside */
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--Vintage-Mauve);
+    color: white;
+    border-radius: 50%;
+    border: 2px solid var(--Rose-Quartz);
+    cursor: pointer;
+
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 769px) {
+    .collapse-btn {
+        display: block;
+    }
+}
+
+/* Menu items */
+.sidebar ul {
+    padding: 0;
+    list-style: none;
+}
+
+.sidebar li {
+    padding: 14px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+}
